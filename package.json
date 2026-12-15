@@ -1,4 +1,8 @@
 {
+  "scripts": {
+    "dev": "node --no-warnings ./src/server.js"
+  },
+  "type": "module",
   "name": "back-end",
   "version": "1.0.0",
   "main": "index.js",

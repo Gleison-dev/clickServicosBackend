@@ -1,6 +1,10 @@
 import { UserEntity } from "../entities/user.entity.js";
 import { SUCESS, ERRORS } from "../shared/messages.js";
+import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
+import dotenv from "dotenv";
+
+dotenv.config();
 
 class UserService {
   async createUserService(first_name, last_name, email, password, role) {
@@ -26,4 +30,36 @@ class UserService {
     });
     return `Usuário ${SUCESS.CREATE}`;
   }
+
+  async loginUserService(email, password) {
+    const user = await UserEntity.findOne({
+      where: {
+        email,
+      },
+    });
+    if (!user) {
+      const error = new Error(`Usuário ${ERRORS.NOT_FOUND}`);
+      error.status = 409;
+      throw error;
+    }
+    const verifyPassword = await bcrypt.compare(password, user.password);
+    if (!verifyPassword) {
+      const error = new Error(`${ERRORS.EMAIL_PASSWORD_INCORRECT}`);
+      error.status = 401;
+      throw error;
+    }
+    const token = jwt.sign(
+      {
+        id: user.id,
+        role: user.role,
+      },
+      process.env.JWT_SECRET,
+      {
+        expiresIn: "7d",
+      },
+    );
+    return { token: token, role: user.role };
+  }
 }
+
+export { UserService };

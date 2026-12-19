@@ -60,6 +60,11 @@ class UserService {
     );
     return { token: token, role: user.role };
   }
+
+  async getAllUsers() {
+    const allUsers = await UserEntity.findAll();
+    return allUsers;
+  }
 }
 
 export { UserService };

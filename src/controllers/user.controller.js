@@ -37,4 +37,4 @@ const getAllUsers = async (req, res) => {
   }
 };
 
-export { createUser, login };
+export { createUser, login, getAllUsers };

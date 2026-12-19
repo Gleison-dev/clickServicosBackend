@@ -28,4 +28,13 @@ const login = async (req, res) => {
   }
 };
 
+const getAllUsers = async (req, res) => {
+  try {
+    const users = await instanceUserService.getAllUsers();
+    return res.status(200).json({ users });
+  } catch (error) {
+    return res.status(error.status || 500).json({ message: error.message });
+  }
+};
+
 export { createUser, login };

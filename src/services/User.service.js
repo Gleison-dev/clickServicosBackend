@@ -66,6 +66,18 @@ class UserService {
     return allUsers;
   }
 
+  async getUserByIdService(id) {
+    const user = await UserEntity.findByPk(id, {
+      attributes: ["first_name", "last_name", "email"]
+    });
+    if (!user) {
+      const error = new Error(`Usuário ${ERRORS.NOT_FOUND}`);
+      error.status = 409;
+      throw error;
+    }
+    return user;
+  }
+
   async deleteUserService(id, password) {
     const user = await UserEntity.findByPk(id);
     if (!user) {

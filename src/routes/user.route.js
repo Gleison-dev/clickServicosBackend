@@ -1,10 +1,16 @@
-import { createUser, login } from "../controllers/user.controller.js";
-import { Router } from "express";
 import authMiddleware from "../middlewares/auth.middleware.js";
+import {
+  createUser,
+  getAllUsers,
+  login,
+} from "../controllers/user.controller.js";
+import { Router } from "express";
 
 const userRouter = Router();
 
-userRouter.post("/createUser", createUser);
-userRouter.post("/login", login);
+userRouter.post("/createUser", createUser); // ROTA PARA CRIAÇÃO DE USUÁRIO
+userRouter.post("/login", login); // ROTA DE LOGIN
+userRouter.get("/users", authMiddleware, getAllUsers);
 
+// EXPORTANDO ROTEADOR DE USUÁRIO
 export { userRouter };

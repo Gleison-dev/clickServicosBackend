@@ -40,6 +40,17 @@ const getAllUsers = async (req, res) => {
   }
 };
 
+// LISTAR USUÁRIO POR ID
+const getUserById = async (req, res) => {
+  try {
+    const { id } = req.query;
+    const user = await instanceUserService.getUserByIdService(id);
+    return res.status(200).json({ user });
+  } catch (error) {
+    return res.status(error.status || 500).json({ message: error.message });
+  }
+};
+
 // DELETAR USUÁRIO
 const deleteUser = async (req, res) => {
   try {
@@ -53,4 +64,4 @@ const deleteUser = async (req, res) => {
 };
 
 // EXPORTANDO TODOS OS CONTROLADORES
-export { createUser, login, getAllUsers, deleteUser };
+export { createUser, login, getAllUsers, getUserById, deleteUser };

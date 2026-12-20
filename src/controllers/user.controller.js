@@ -22,23 +22,35 @@ const createUser = async (req, res) => {
 // CONTROLADOR DE LOGIN
 const login = async (req, res) => {
   try {
-    const { email, password } = req.body; // PEGANDO OS DADOS DO BODY
+    const { email, password } = req.body;
     const user = await instanceUserService.loginUserService(email, password);
-    return res.status(200).json({ user }); // RETORNANDO STATUS(200) E JSON
+    return res.status(200).json({ user });
   } catch (error) {
-    return res.status(error.status || 500).json({ message: error.message }); // RETORNO CASO DER ERRO
+    return res.status(error.status || 500).json({ message: error.message });
   }
 };
 
 // CONTROLAR DE LISTAR TODOS OS USUÁRIOS
 const getAllUsers = async (req, res) => {
   try {
-    const users = await instanceUserService.getAllUsers();
-    return res.status(200).json({ users }); // RETORNANDO STATUS(200) E JSON
+    const users = await instanceUserService.getAllUsersService();
+    return res.status(200).json({ users });
   } catch (error) {
-    return res.status(error.status || 500).json({ message: error.message }); // RETORNO CASO DER ERRO
+    return res.status(error.status || 500).json({ message: error.message });
+  }
+};
+
+// DELETAR USUÁRIO
+const deleteUser = async (req, res) => {
+  try {
+    const { id } = req.query;
+    const { password } = req.body;
+    const user = await instanceUserService.deleteUserService(id, password);
+    return res.status(200).json({ user });
+  } catch (error) {
+    return res.status(error.status || 500).json({ message: error.message });
   }
 };
 
 // EXPORTANDO TODOS OS CONTROLADORES
-export { createUser, login, getAllUsers };
+export { createUser, login, getAllUsers, deleteUser };

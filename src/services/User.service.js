@@ -61,9 +61,30 @@ class UserService {
     return { token: token, role: user.role };
   }
 
-  async getAllUsers() {
+  async getAllUsersService() {
     const allUsers = await UserEntity.findAll();
     return allUsers;
+  }
+
+  async deleteUserService(id, password) {
+    const user = await UserEntity.findByPk(id);
+    if (!user) {
+      const error = new Error(`Usuário ${ERRORS.NOT_FOUND}`);
+      error.status = 409;
+      throw error;
+    }
+    const verifyPassword = await bcrypt.compare(password, user.password);
+    if (!verifyPassword) {
+      const error = new Error(`${ERRORS.EMAIL_PASSWORD_INCORRECT}`);
+      error.status = 401;
+      throw error;
+    }
+    const deleteUser = await UserEntity.destroy({
+      where: {
+        id,
+      },
+    });
+    return `Usuário ${SUCESS.DELETE}`;
   }
 }
 

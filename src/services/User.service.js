@@ -68,7 +68,7 @@ class UserService {
 
   async getUserByIdService(id) {
     const user = await UserEntity.findByPk(id, {
-      attributes: ["first_name", "last_name", "email"]
+      attributes: ["first_name", "last_name", "email"],
     });
     if (!user) {
       const error = new Error(`Usuário ${ERRORS.NOT_FOUND}`);
@@ -76,6 +76,20 @@ class UserService {
       throw error;
     }
     return user;
+  }
+
+  async updateEmailService(id, newEmail) {
+    const user = await UserEntity.findByPk(id);
+    if (!user) {
+      const error = new Error(`Usuário ${ERRORS.NOT_FOUND}`);
+      error.status = 409;
+      throw error;
+    }
+
+    user.email = newEmail;
+    await user.save();
+
+    return `Usuário ${SUCESS.UPDATE}`;
   }
 
   async deleteUserService(id, password) {

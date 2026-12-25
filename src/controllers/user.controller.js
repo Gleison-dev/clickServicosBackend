@@ -63,6 +63,22 @@ const updateEmail = async (req, res) => {
   }
 };
 
+// ALTERAR SENHA DO USUÁRIO
+const updatePassword = async (req, res) => {
+  try {
+    const { id } = req.query;
+    const { actualPassword, newPassword } = req.body;
+    const user = await instanceUserService.updatePasswordService(
+      id,
+      actualPassword,
+      newPassword,
+    );
+    return res.status(200).json({ user });
+  } catch (error) {
+    return res.status(error.status || 500).json({ message: error.message });
+  }
+};
+
 // DELETAR USUÁRIO
 const deleteUser = async (req, res) => {
   try {

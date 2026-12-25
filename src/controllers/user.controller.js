@@ -51,6 +51,18 @@ const getUserById = async (req, res) => {
   }
 };
 
+// ALTERAR E-MAIL DO USUÁRIO
+const updateEmail = async (req, res) => {
+  try {
+    const { id } = req.query;
+    const { newEmail } = req.body;
+    const user = await instanceUserService.updateEmailService(id, newEmail);
+    return res.status(200).json({ user });
+  } catch (error) {
+    return res.status(error.status || 500).json({ message: error.message });
+  }
+};
+
 // DELETAR USUÁRIO
 const deleteUser = async (req, res) => {
   try {

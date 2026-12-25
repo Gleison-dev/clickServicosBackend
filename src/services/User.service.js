@@ -92,6 +92,27 @@ class UserService {
     return `Usuário ${SUCESS.UPDATE}`;
   }
 
+  async updatePasswordService(id, actualPassword, newPassword) {
+    const user = await UserEntity.findByPk(id);
+    if (!user) {
+      const error = new Error(`Usuário ${ERRORS.NOT_FOUND}`);
+      error.status = 409;
+      throw error;
+    }
+
+    const comparePassword = await bcrypt.compare(actualPassword, user.password);
+    if (!comparePassword) {
+      const error = new Error(`Senha incorreta. Tente novamente!`);
+      error.status = 401;
+      throw error;
+    }
+    const hashedPassword = await bcrypt.hash(newPassword, 10);
+    user.password = hashedPassword;
+    await user.save();
+
+    return `Senha ${SUCESS.UPDATE}`;
+  }
+
   async deleteUserService(id, password) {
     const user = await UserEntity.findByPk(id);
     if (!user) {

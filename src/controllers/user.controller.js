@@ -92,4 +92,12 @@ const deleteUser = async (req, res) => {
 };
 
 // EXPORTANDO TODOS OS CONTROLADORES
-export { createUser, login, getAllUsers, getUserById, deleteUser };
+export {
+  createUser,
+  login,
+  getAllUsers,
+  getUserById,
+  updateEmail,
+  updatePassword,
+  deleteUser,
+};

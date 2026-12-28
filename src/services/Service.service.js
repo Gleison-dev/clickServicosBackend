@@ -54,6 +54,8 @@ class ServiceClass {
     }
     if (service.userId !== userId) {
       const error = new Error(`Você não pode editar esse serviço.`);
+      error.status = 409;
+      throw error;
     }
     await service.update(data);
     return `Serviço ${SUCESS.UPDATE}`;

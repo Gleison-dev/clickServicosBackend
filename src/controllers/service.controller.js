@@ -51,4 +51,21 @@ const updateService = async (req, res) => {
   }
 };
 
-export { createService, getAllServices, getServiceByTitle, updateService };
+const deleteService = async (req, res) => {
+  try {
+    const userId = req.userId;
+    const { id } = req.query;
+    const service = await instanceServiceClass.updateService(userId, id);
+    return res.status(200).json({ service });
+  } catch (error) {
+    return res.status(error.status || 500).json({ message: error.message });
+  }
+};
+
+export {
+  createService,
+  getAllServices,
+  getServiceByTitle,
+  updateService,
+  deleteService,
+};

@@ -29,4 +29,14 @@ const getAllServices = async (req, res) => {
   }
 };
 
-export { createService, getAllServices };
+const getServiceByTitle = async (req, res) => {
+  try {
+    const { title } = req.query;
+    const service = await instanceServiceClass.getServiceByTitle(title);
+    return res.status(200).json({ service });
+  } catch (error) {
+    return res.status(error.status || 500).json({ message: error.message });
+  }
+};
+
+export { createService, getAllServices, getServiceByTitle };

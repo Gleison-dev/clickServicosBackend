@@ -1,4 +1,4 @@
-import { testConnection } from "./database/connection.js";
+import { sequelize, testConnection } from "./database/connection.js";
 import { router } from "./routes/index.route.js";
 import express from "express";
 import dotenv from "dotenv";

@@ -5,7 +5,7 @@ const UserEntity = database.define("tb_users", {
   id: {
     type: DataTypes.UUID,
     primaryKey: true,
-    defaultValue: Sequelize.UUID,
+    defaultValue: Sequelize.UUIDV4,
   },
   first_name: {
     type: DataTypes.STRING,

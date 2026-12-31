@@ -5,7 +5,7 @@ const ServiceEntity = database.define("tb_services", {
   id: {
     type: DataTypes.UUID,
     primaryKey: true,
-    defaultValue: Sequelize.UUID,
+    defaultValue: Sequelize.UUIDV4,
   },
   userId: {
     type: DataTypes.UUID,

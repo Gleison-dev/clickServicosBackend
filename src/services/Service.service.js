@@ -73,6 +73,11 @@ class ServiceClass {
       error.status = 409;
       throw error;
     }
+    const delService = await ServiceEntity.destroy({
+      where: {
+        id,
+      },
+    });
     return `Serviço ${SUCESS.DELETE}`;
   }
 }

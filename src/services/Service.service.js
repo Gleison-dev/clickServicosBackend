@@ -33,7 +33,7 @@ class ServiceClass {
   async getServiceByTitle(title) {
     const services = await ServiceEntity.findAll({
       where: {
-        title: { [Op.like]: `%${title.trim()}%` },
+        title: { [Op.iLike]: `%${title.trim()}%` },
       },
       order: [["title", "ASC"]],
     });
@@ -42,7 +42,7 @@ class ServiceClass {
       error.status = 404;
       throw error;
     }
-    return title;
+    return services;
   }
 
   async updateService(userId, id, data) {

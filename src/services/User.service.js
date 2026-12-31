@@ -62,7 +62,9 @@ class UserService {
   }
 
   async getAllUsersService() {
-    const allUsers = await UserEntity.findAll();
+    const allUsers = await UserEntity.findAll({
+      attributes: ["first_name", "last_name", "email"],
+    });
     return allUsers;
   }
 
